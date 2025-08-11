@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Car List</h2>
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>Brand</th><th>Model</th><th>Price ($)</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for car in cars %}
+    <tr>
+      <td>{{ car.id }}</td>
+      <td>{{ car.brand }}</td>
+      <td>{{ car.model }}</td>
+      <td>{{ "%.2f"|format(car.price) }}</td>
+      <td>
+        <a href="{{ url_for('edit_car', id=car.id) }}" class="btn btn-warning btn-sm">Edit</a>
+        <a href="{{ url_for('delete_car', id=car.id) }}" class="btn btn-danger btn-sm">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if not cars %}
+<p class="text-muted">No cars found. Add one!</p>
+{% endif %}
+{% endblock %}
